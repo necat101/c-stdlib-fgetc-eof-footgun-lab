@@ -1,0 +1,311 @@
+method,case_id,category,fake_record,expected_outcome,actual_result,harness_output,harness_ok,naive_should_fail,elapsed_s
+preserve_original_case_baseline,c01,fgetc_returns_int,fake_stream,success,pass,ok=1,True,False,0.005169196054339409
+compiler_discovery_checker,c01,fgetc_returns_int,fake_stream,success,pass,ok=1,True,False,0.005169196054339409
+c_harness_compile_checker,c01,fgetc_returns_int,fake_stream,success,pass,ok=1,True,False,0.005169196054339409
+fgetc_eof_policy_observer,c01,fgetc_returns_int,fake_stream,success,pass,ok=1,True,False,0.005169196054339409
+getc_getchar_scope_marker,c01,fgetc_returns_int,fake_stream,success,pass,ok=1,True,False,0.005169196054339409
+copy_size_timing_marker,c01,fgetc_returns_int,fake_stream,success,pass,ok=1,True,False,0.005169196054339409
+preserve_original_case_baseline,c02,eof_negative_sentinel,toy_eof_case,success,pass,ok=1,True,False,0.004810509039089084
+compiler_discovery_checker,c02,eof_negative_sentinel,toy_eof_case,success,pass,ok=1,True,False,0.004810509039089084
+c_harness_compile_checker,c02,eof_negative_sentinel,toy_eof_case,success,pass,ok=1,True,False,0.004810509039089084
+fgetc_eof_policy_observer,c02,eof_negative_sentinel,toy_eof_case,success,pass,ok=1,True,False,0.004810509039089084
+feof_ferror_policy_marker,c02,eof_negative_sentinel,toy_eof_case,success,pass,ok=1,True,False,0.004810509039089084
+copy_size_timing_marker,c02,eof_negative_sentinel,toy_eof_case,success,pass,ok=1,True,False,0.004810509039089084
+preserve_original_case_baseline,c03,byte_ff_int_preserved,demo_bytes,success,pass,ok=1,True,False,0.004910966148599982
+compiler_discovery_checker,c03,byte_ff_int_preserved,demo_bytes,success,pass,ok=1,True,False,0.004910966148599982
+c_harness_compile_checker,c03,byte_ff_int_preserved,demo_bytes,success,pass,ok=1,True,False,0.004910966148599982
+fgetc_eof_policy_observer,c03,byte_ff_int_preserved,demo_bytes,success,pass,ok=1,True,False,0.004910966148599982
+copy_size_timing_marker,c03,byte_ff_int_preserved,demo_bytes,success,pass,ok=1,True,False,0.004910966148599982
+preserve_original_case_baseline,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+compiler_discovery_checker,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+c_harness_compile_checker,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+fgetc_eof_policy_observer,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+char_signedness_marker,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+copy_size_timing_marker,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+naive_char_eof_marker,c04,byte_ff_char_ambiguous,demo_bytes,error,expected_fail,ok=0 naive_char_ff_ambiguous,False,True,0.004613056080415845
+preserve_original_case_baseline,c05,signed_char_local_observation,fake_stream,success,pass,ok=1,True,False,0.004918210906907916
+compiler_discovery_checker,c05,signed_char_local_observation,fake_stream,success,pass,ok=1,True,False,0.004918210906907916
+c_harness_compile_checker,c05,signed_char_local_observation,fake_stream,success,pass,ok=1,True,False,0.004918210906907916
+char_signedness_marker,c05,signed_char_local_observation,fake_stream,success,pass,ok=1,True,False,0.004918210906907916
+copy_size_timing_marker,c05,signed_char_local_observation,fake_stream,success,pass,ok=1,True,False,0.004918210906907916
+preserve_original_case_baseline,c06,unsigned_char_simulated_comparison,fake_stream,success,pass,ok=1,True,False,0.004672836046665907
+compiler_discovery_checker,c06,unsigned_char_simulated_comparison,fake_stream,success,pass,ok=1,True,False,0.004672836046665907
+c_harness_compile_checker,c06,unsigned_char_simulated_comparison,fake_stream,success,pass,ok=1,True,False,0.004672836046665907
+char_signedness_marker,c06,unsigned_char_simulated_comparison,fake_stream,success,pass,ok=1,True,False,0.004672836046665907
+copy_size_timing_marker,c06,unsigned_char_simulated_comparison,fake_stream,success,pass,ok=1,True,False,0.004672836046665907
+preserve_original_case_baseline,c07,plain_char_signedness_local,demo_bytes,success,pass,ok=1,True,False,0.004732591100037098
+compiler_discovery_checker,c07,plain_char_signedness_local,demo_bytes,success,pass,ok=1,True,False,0.004732591100037098
+c_harness_compile_checker,c07,plain_char_signedness_local,demo_bytes,success,pass,ok=1,True,False,0.004732591100037098
+char_signedness_marker,c07,plain_char_signedness_local,demo_bytes,success,pass,ok=1,True,False,0.004732591100037098
+copy_size_timing_marker,c07,plain_char_signedness_local,demo_bytes,success,pass,ok=1,True,False,0.004732591100037098
+preserve_original_case_baseline,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+compiler_discovery_checker,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+c_harness_compile_checker,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+fgetc_eof_policy_observer,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+char_signedness_marker,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+feof_ferror_policy_marker,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+copy_size_timing_marker,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+naive_char_eof_marker,c08,char_narrow_before_eof,toy_eof_case,error,expected_fail,ok=0 naive_narrow_before_eof,False,True,0.004968463210389018
+preserve_original_case_baseline,c09,int_temporary_correct,fake_stream,success,pass,ok=1,True,False,0.004981245147064328
+compiler_discovery_checker,c09,int_temporary_correct,fake_stream,success,pass,ok=1,True,False,0.004981245147064328
+c_harness_compile_checker,c09,int_temporary_correct,fake_stream,success,pass,ok=1,True,False,0.004981245147064328
+fgetc_eof_policy_observer,c09,int_temporary_correct,fake_stream,success,pass,ok=1,True,False,0.004981245147064328
+copy_size_timing_marker,c09,int_temporary_correct,fake_stream,success,pass,ok=1,True,False,0.004981245147064328
+preserve_original_case_baseline,c10,eof_after_consumption,fake_stream,success,pass,ok=1,True,False,0.005017537856474519
+compiler_discovery_checker,c10,eof_after_consumption,fake_stream,success,pass,ok=1,True,False,0.005017537856474519
+c_harness_compile_checker,c10,eof_after_consumption,fake_stream,success,pass,ok=1,True,False,0.005017537856474519
+fgetc_eof_policy_observer,c10,eof_after_consumption,fake_stream,success,pass,ok=1,True,False,0.005017537856474519
+feof_ferror_policy_marker,c10,eof_after_consumption,fake_stream,success,pass,ok=1,True,False,0.005017537856474519
+copy_size_timing_marker,c10,eof_after_consumption,fake_stream,success,pass,ok=1,True,False,0.005017537856474519
+preserve_original_case_baseline,c11,feof_false_before_failed_read,fake_stream,success,pass,ok=1,True,False,0.004895725985988975
+compiler_discovery_checker,c11,feof_false_before_failed_read,fake_stream,success,pass,ok=1,True,False,0.004895725985988975
+c_harness_compile_checker,c11,feof_false_before_failed_read,fake_stream,success,pass,ok=1,True,False,0.004895725985988975
+fgetc_eof_policy_observer,c11,feof_false_before_failed_read,fake_stream,success,pass,ok=1,True,False,0.004895725985988975
+feof_ferror_policy_marker,c11,feof_false_before_failed_read,fake_stream,success,pass,ok=1,True,False,0.004895725985988975
+copy_size_timing_marker,c11,feof_false_before_failed_read,fake_stream,success,pass,ok=1,True,False,0.004895725985988975
+preserve_original_case_baseline,c12,feof_true_after_failed_read,fake_stream,success,pass,ok=1,True,False,0.004830008139833808
+compiler_discovery_checker,c12,feof_true_after_failed_read,fake_stream,success,pass,ok=1,True,False,0.004830008139833808
+c_harness_compile_checker,c12,feof_true_after_failed_read,fake_stream,success,pass,ok=1,True,False,0.004830008139833808
+fgetc_eof_policy_observer,c12,feof_true_after_failed_read,fake_stream,success,pass,ok=1,True,False,0.004830008139833808
+feof_ferror_policy_marker,c12,feof_true_after_failed_read,fake_stream,success,pass,ok=1,True,False,0.004830008139833808
+copy_size_timing_marker,c12,feof_true_after_failed_read,fake_stream,success,pass,ok=1,True,False,0.004830008139833808
+preserve_original_case_baseline,c13,ferror_false_normal_eof,toy_eof_case,success,pass,ok=1,True,False,0.004820782924070954
+compiler_discovery_checker,c13,ferror_false_normal_eof,toy_eof_case,success,pass,ok=1,True,False,0.004820782924070954
+c_harness_compile_checker,c13,ferror_false_normal_eof,toy_eof_case,success,pass,ok=1,True,False,0.004820782924070954
+fgetc_eof_policy_observer,c13,ferror_false_normal_eof,toy_eof_case,success,pass,ok=1,True,False,0.004820782924070954
+feof_ferror_policy_marker,c13,ferror_false_normal_eof,toy_eof_case,success,pass,ok=1,True,False,0.004820782924070954
+copy_size_timing_marker,c13,ferror_false_normal_eof,toy_eof_case,success,pass,ok=1,True,False,0.004820782924070954
+preserve_original_case_baseline,c14,ferror_vs_eof_distinction,fake_stream,success,pass,ok=1,True,False,0.005546393105760217
+compiler_discovery_checker,c14,ferror_vs_eof_distinction,fake_stream,success,pass,ok=1,True,False,0.005546393105760217
+c_harness_compile_checker,c14,ferror_vs_eof_distinction,fake_stream,success,pass,ok=1,True,False,0.005546393105760217
+fgetc_eof_policy_observer,c14,ferror_vs_eof_distinction,fake_stream,success,pass,ok=1,True,False,0.005546393105760217
+feof_ferror_policy_marker,c14,ferror_vs_eof_distinction,fake_stream,success,pass,ok=1,True,False,0.005546393105760217
+copy_size_timing_marker,c14,ferror_vs_eof_distinction,fake_stream,success,pass,ok=1,True,False,0.005546393105760217
+preserve_original_case_baseline,c15,clearerr_clears_eof,fake_stream,success,pass,ok=1,True,False,0.004844550974667072
+compiler_discovery_checker,c15,clearerr_clears_eof,fake_stream,success,pass,ok=1,True,False,0.004844550974667072
+c_harness_compile_checker,c15,clearerr_clears_eof,fake_stream,success,pass,ok=1,True,False,0.004844550974667072
+fgetc_eof_policy_observer,c15,clearerr_clears_eof,fake_stream,success,pass,ok=1,True,False,0.004844550974667072
+feof_ferror_policy_marker,c15,clearerr_clears_eof,fake_stream,success,pass,ok=1,True,False,0.004844550974667072
+copy_size_timing_marker,c15,clearerr_clears_eof,fake_stream,success,pass,ok=1,True,False,0.004844550974667072
+preserve_original_case_baseline,c16,getc_macro_side_effect_not_run,demo_bytes,not_tested,skip,ok=1 skip=getc_macro_side_effect_not_run,True,False,0.004652764881029725
+compiler_discovery_checker,c16,getc_macro_side_effect_not_run,demo_bytes,not_tested,skip,ok=1 skip=getc_macro_side_effect_not_run,True,False,0.004652764881029725
+c_harness_compile_checker,c16,getc_macro_side_effect_not_run,demo_bytes,not_tested,skip,ok=1 skip=getc_macro_side_effect_not_run,True,False,0.004652764881029725
+getc_getchar_scope_marker,c16,getc_macro_side_effect_not_run,demo_bytes,not_tested,skip,ok=1 skip=getc_macro_side_effect_not_run,True,False,0.004652764881029725
+copy_size_timing_marker,c16,getc_macro_side_effect_not_run,demo_bytes,not_tested,skip,ok=1 skip=getc_macro_side_effect_not_run,True,False,0.004652764881029725
+external_parser_truth_not_tested_marker,c16,getc_macro_side_effect_not_run,demo_bytes,not_tested,skip,ok=1 skip=getc_macro_side_effect_not_run,True,False,0.004652764881029725
+preserve_original_case_baseline,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+compiler_discovery_checker,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+c_harness_compile_checker,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+char_signedness_marker,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+getc_getchar_scope_marker,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+copy_size_timing_marker,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+external_parser_truth_not_tested_marker,c17,getchar_stdin_not_run,fake_stream,not_tested,skip,ok=1 skip=getchar_stdin_not_run,True,False,0.004670829977840185
+preserve_original_case_baseline,c18,tmpfile_synthetic_stream,fake_stream,success,pass,ok=1,True,False,0.004873435944318771
+compiler_discovery_checker,c18,tmpfile_synthetic_stream,fake_stream,success,pass,ok=1,True,False,0.004873435944318771
+c_harness_compile_checker,c18,tmpfile_synthetic_stream,fake_stream,success,pass,ok=1,True,False,0.004873435944318771
+fread_fgets_scope_marker,c18,tmpfile_synthetic_stream,fake_stream,success,pass,ok=1,True,False,0.004873435944318771
+copy_size_timing_marker,c18,tmpfile_synthetic_stream,fake_stream,success,pass,ok=1,True,False,0.004873435944318771
+preserve_original_case_baseline,c19,fread_bulk_read,demo_bytes,success,pass,ok=1,True,False,0.004860081942752004
+compiler_discovery_checker,c19,fread_bulk_read,demo_bytes,success,pass,ok=1,True,False,0.004860081942752004
+c_harness_compile_checker,c19,fread_bulk_read,demo_bytes,success,pass,ok=1,True,False,0.004860081942752004
+fread_fgets_scope_marker,c19,fread_bulk_read,demo_bytes,success,pass,ok=1,True,False,0.004860081942752004
+copy_size_timing_marker,c19,fread_bulk_read,demo_bytes,success,pass,ok=1,True,False,0.004860081942752004
+preserve_original_case_baseline,c20,fgets_line_read,demo_line,success,pass,ok=1,True,False,0.004926441935822368
+compiler_discovery_checker,c20,fgets_line_read,demo_line,success,pass,ok=1,True,False,0.004926441935822368
+c_harness_compile_checker,c20,fgets_line_read,demo_line,success,pass,ok=1,True,False,0.004926441935822368
+fread_fgets_scope_marker,c20,fgets_line_read,demo_line,success,pass,ok=1,True,False,0.004926441935822368
+copy_size_timing_marker,c20,fgets_line_read,demo_line,success,pass,ok=1,True,False,0.004926441935822368
+preserve_original_case_baseline,c21,fgets_truncation,demo_line,success,pass,ok=1,True,False,0.00484333885833621
+compiler_discovery_checker,c21,fgets_truncation,demo_line,success,pass,ok=1,True,False,0.00484333885833621
+c_harness_compile_checker,c21,fgets_truncation,demo_line,success,pass,ok=1,True,False,0.00484333885833621
+fread_fgets_scope_marker,c21,fgets_truncation,demo_line,success,pass,ok=1,True,False,0.00484333885833621
+copy_size_timing_marker,c21,fgets_truncation,demo_line,success,pass,ok=1,True,False,0.00484333885833621
+preserve_original_case_baseline,c22,delimiter_scan_strchr,synthetic_token,success,pass,ok=1,True,False,0.004919040948152542
+compiler_discovery_checker,c22,delimiter_scan_strchr,synthetic_token,success,pass,ok=1,True,False,0.004919040948152542
+c_harness_compile_checker,c22,delimiter_scan_strchr,synthetic_token,success,pass,ok=1,True,False,0.004919040948152542
+bounded_token_scan_marker,c22,delimiter_scan_strchr,synthetic_token,success,pass,ok=1,True,False,0.004919040948152542
+copy_size_timing_marker,c22,delimiter_scan_strchr,synthetic_token,success,pass,ok=1,True,False,0.004919040948152542
+preserve_original_case_baseline,c23,delimiter_not_found_before_capacity,toy_delimiter,success,pass,ok=1,True,False,0.004931695060804486
+compiler_discovery_checker,c23,delimiter_not_found_before_capacity,toy_delimiter,success,pass,ok=1,True,False,0.004931695060804486
+c_harness_compile_checker,c23,delimiter_not_found_before_capacity,toy_delimiter,success,pass,ok=1,True,False,0.004931695060804486
+bounded_token_scan_marker,c23,delimiter_not_found_before_capacity,toy_delimiter,success,pass,ok=1,True,False,0.004931695060804486
+copy_size_timing_marker,c23,delimiter_not_found_before_capacity,toy_delimiter,success,pass,ok=1,True,False,0.004931695060804486
+preserve_original_case_baseline,c24,bounded_output_exact_fit,synthetic_token,success,pass,ok=1,True,False,0.004882734036073089
+compiler_discovery_checker,c24,bounded_output_exact_fit,synthetic_token,success,pass,ok=1,True,False,0.004882734036073089
+c_harness_compile_checker,c24,bounded_output_exact_fit,synthetic_token,success,pass,ok=1,True,False,0.004882734036073089
+bounded_token_scan_marker,c24,bounded_output_exact_fit,synthetic_token,success,pass,ok=1,True,False,0.004882734036073089
+copy_size_timing_marker,c24,bounded_output_exact_fit,synthetic_token,success,pass,ok=1,True,False,0.004882734036073089
+preserve_original_case_baseline,c25,bounded_output_truncation,synthetic_token,success,pass,ok=1,True,False,0.004919993923977017
+compiler_discovery_checker,c25,bounded_output_truncation,synthetic_token,success,pass,ok=1,True,False,0.004919993923977017
+c_harness_compile_checker,c25,bounded_output_truncation,synthetic_token,success,pass,ok=1,True,False,0.004919993923977017
+bounded_token_scan_marker,c25,bounded_output_truncation,synthetic_token,success,pass,ok=1,True,False,0.004919993923977017
+copy_size_timing_marker,c25,bounded_output_truncation,synthetic_token,success,pass,ok=1,True,False,0.004919993923977017
+preserve_original_case_baseline,c26,single_nul_terminator,synthetic_token,success,pass,ok=1,True,False,0.004944054875522852
+compiler_discovery_checker,c26,single_nul_terminator,synthetic_token,success,pass,ok=1,True,False,0.004944054875522852
+c_harness_compile_checker,c26,single_nul_terminator,synthetic_token,success,pass,ok=1,True,False,0.004944054875522852
+bounded_token_scan_marker,c26,single_nul_terminator,synthetic_token,success,pass,ok=1,True,False,0.004944054875522852
+copy_size_timing_marker,c26,single_nul_terminator,synthetic_token,success,pass,ok=1,True,False,0.004944054875522852
+preserve_original_case_baseline,c27,multiple_terminator_writes_not_run,demo_bytes,not_tested,skip,ok=1 skip=multiple_terminator_writes_not_run,True,False,0.00464093592017889
+compiler_discovery_checker,c27,multiple_terminator_writes_not_run,demo_bytes,not_tested,skip,ok=1 skip=multiple_terminator_writes_not_run,True,False,0.00464093592017889
+c_harness_compile_checker,c27,multiple_terminator_writes_not_run,demo_bytes,not_tested,skip,ok=1 skip=multiple_terminator_writes_not_run,True,False,0.00464093592017889
+bounded_token_scan_marker,c27,multiple_terminator_writes_not_run,demo_bytes,not_tested,skip,ok=1 skip=multiple_terminator_writes_not_run,True,False,0.00464093592017889
+copy_size_timing_marker,c27,multiple_terminator_writes_not_run,demo_bytes,not_tested,skip,ok=1 skip=multiple_terminator_writes_not_run,True,False,0.00464093592017889
+external_parser_truth_not_tested_marker,c27,multiple_terminator_writes_not_run,demo_bytes,not_tested,skip,ok=1 skip=multiple_terminator_writes_not_run,True,False,0.00464093592017889
+preserve_original_case_baseline,c28,zero_capacity_not_run,fake_stream,not_tested,skip,ok=1 skip=zero_capacity_not_run,True,False,0.004505662014707923
+compiler_discovery_checker,c28,zero_capacity_not_run,fake_stream,not_tested,skip,ok=1 skip=zero_capacity_not_run,True,False,0.004505662014707923
+c_harness_compile_checker,c28,zero_capacity_not_run,fake_stream,not_tested,skip,ok=1 skip=zero_capacity_not_run,True,False,0.004505662014707923
+bounded_token_scan_marker,c28,zero_capacity_not_run,fake_stream,not_tested,skip,ok=1 skip=zero_capacity_not_run,True,False,0.004505662014707923
+copy_size_timing_marker,c28,zero_capacity_not_run,fake_stream,not_tested,skip,ok=1 skip=zero_capacity_not_run,True,False,0.004505662014707923
+external_parser_truth_not_tested_marker,c28,zero_capacity_not_run,fake_stream,not_tested,skip,ok=1 skip=zero_capacity_not_run,True,False,0.004505662014707923
+preserve_original_case_baseline,c29,one_byte_capacity,synthetic_token,success,pass,ok=1,True,False,0.0047319920267909765
+compiler_discovery_checker,c29,one_byte_capacity,synthetic_token,success,pass,ok=1,True,False,0.0047319920267909765
+c_harness_compile_checker,c29,one_byte_capacity,synthetic_token,success,pass,ok=1,True,False,0.0047319920267909765
+bounded_token_scan_marker,c29,one_byte_capacity,synthetic_token,success,pass,ok=1,True,False,0.0047319920267909765
+copy_size_timing_marker,c29,one_byte_capacity,synthetic_token,success,pass,ok=1,True,False,0.0047319920267909765
+preserve_original_case_baseline,c30,max_token_length_policy,example_record,success,pass,ok=1,True,False,0.00468673906289041
+compiler_discovery_checker,c30,max_token_length_policy,example_record,success,pass,ok=1,True,False,0.00468673906289041
+c_harness_compile_checker,c30,max_token_length_policy,example_record,success,pass,ok=1,True,False,0.00468673906289041
+bounded_token_scan_marker,c30,max_token_length_policy,example_record,success,pass,ok=1,True,False,0.00468673906289041
+copy_size_timing_marker,c30,max_token_length_policy,example_record,success,pass,ok=1,True,False,0.00468673906289041
+preserve_original_case_baseline,c31,parser_state_cursor,fictional_parser_state,success,pass,ok=1,True,False,0.0048798921052366495
+compiler_discovery_checker,c31,parser_state_cursor,fictional_parser_state,success,pass,ok=1,True,False,0.0048798921052366495
+c_harness_compile_checker,c31,parser_state_cursor,fictional_parser_state,success,pass,ok=1,True,False,0.0048798921052366495
+parser_state_marker,c31,parser_state_cursor,fictional_parser_state,success,pass,ok=1,True,False,0.0048798921052366495
+copy_size_timing_marker,c31,parser_state_cursor,fictional_parser_state,success,pass,ok=1,True,False,0.0048798921052366495
+preserve_original_case_baseline,c32,line_column_tracking,demo_line,success,pass,ok=1,True,False,0.004747307859361172
+compiler_discovery_checker,c32,line_column_tracking,demo_line,success,pass,ok=1,True,False,0.004747307859361172
+c_harness_compile_checker,c32,line_column_tracking,demo_line,success,pass,ok=1,True,False,0.004747307859361172
+parser_state_marker,c32,line_column_tracking,demo_line,success,pass,ok=1,True,False,0.004747307859361172
+copy_size_timing_marker,c32,line_column_tracking,demo_line,success,pass,ok=1,True,False,0.004747307859361172
+preserve_original_case_baseline,c33,ungetc_one_byte_pushback,fake_stream,success,pass,ok=1,True,False,0.004804478958249092
+compiler_discovery_checker,c33,ungetc_one_byte_pushback,fake_stream,success,pass,ok=1,True,False,0.004804478958249092
+c_harness_compile_checker,c33,ungetc_one_byte_pushback,fake_stream,success,pass,ok=1,True,False,0.004804478958249092
+getc_getchar_scope_marker,c33,ungetc_one_byte_pushback,fake_stream,success,pass,ok=1,True,False,0.004804478958249092
+parser_state_marker,c33,ungetc_one_byte_pushback,fake_stream,success,pass,ok=1,True,False,0.004804478958249092
+copy_size_timing_marker,c33,ungetc_one_byte_pushback,fake_stream,success,pass,ok=1,True,False,0.004804478958249092
+preserve_original_case_baseline,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+compiler_discovery_checker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+c_harness_compile_checker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+getc_getchar_scope_marker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+parser_state_marker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+portability_scope_marker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+copy_size_timing_marker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+external_parser_truth_not_tested_marker,c34,ungetc_portability_caveat,fake_stream,not_tested,skip,ok=1 skip=ungetc_portability_caveat,True,False,0.004594237077981234
+preserve_original_case_baseline,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+compiler_discovery_checker,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+c_harness_compile_checker,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+fgetc_eof_policy_observer,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+feof_ferror_policy_marker,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+ctype_policy_marker,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+copy_size_timing_marker,c35,ctype_eof_allowed,synthetic_token,success,pass,ok=1,True,False,0.004537150030955672
+preserve_original_case_baseline,c36,ctype_unsigned_char_cast,demo_bytes,success,pass,ok=1,True,False,0.004547774093225598
+compiler_discovery_checker,c36,ctype_unsigned_char_cast,demo_bytes,success,pass,ok=1,True,False,0.004547774093225598
+c_harness_compile_checker,c36,ctype_unsigned_char_cast,demo_bytes,success,pass,ok=1,True,False,0.004547774093225598
+char_signedness_marker,c36,ctype_unsigned_char_cast,demo_bytes,success,pass,ok=1,True,False,0.004547774093225598
+ctype_policy_marker,c36,ctype_unsigned_char_cast,demo_bytes,success,pass,ok=1,True,False,0.004547774093225598
+copy_size_timing_marker,c36,ctype_unsigned_char_cast,demo_bytes,success,pass,ok=1,True,False,0.004547774093225598
+preserve_original_case_baseline,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+compiler_discovery_checker,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+c_harness_compile_checker,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+char_signedness_marker,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+ctype_policy_marker,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+copy_size_timing_marker,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+external_parser_truth_not_tested_marker,c37,ctype_negative_char_not_run,demo_bytes,not_tested,skip,ok=1 skip=ctype_negative_char_not_run,True,False,0.004604788031429052
+preserve_original_case_baseline,c38,locale_ctype_not_tested,fake_stream,not_tested,skip,ok=1 skip=locale_ctype_not_tested,True,False,0.004520999966189265
+compiler_discovery_checker,c38,locale_ctype_not_tested,fake_stream,not_tested,skip,ok=1 skip=locale_ctype_not_tested,True,False,0.004520999966189265
+c_harness_compile_checker,c38,locale_ctype_not_tested,fake_stream,not_tested,skip,ok=1 skip=locale_ctype_not_tested,True,False,0.004520999966189265
+ctype_policy_marker,c38,locale_ctype_not_tested,fake_stream,not_tested,skip,ok=1 skip=locale_ctype_not_tested,True,False,0.004520999966189265
+copy_size_timing_marker,c38,locale_ctype_not_tested,fake_stream,not_tested,skip,ok=1 skip=locale_ctype_not_tested,True,False,0.004520999966189265
+external_parser_truth_not_tested_marker,c38,locale_ctype_not_tested,fake_stream,not_tested,skip,ok=1 skip=locale_ctype_not_tested,True,False,0.004520999966189265
+preserve_original_case_baseline,c39,parser_generator_not_used,fictional_parser_state,not_tested,skip,ok=1 skip=parser_generator_not_used,True,False,0.00451513403095305
+compiler_discovery_checker,c39,parser_generator_not_used,fictional_parser_state,not_tested,skip,ok=1 skip=parser_generator_not_used,True,False,0.00451513403095305
+c_harness_compile_checker,c39,parser_generator_not_used,fictional_parser_state,not_tested,skip,ok=1 skip=parser_generator_not_used,True,False,0.00451513403095305
+safety_scope_marker,c39,parser_generator_not_used,fictional_parser_state,not_tested,skip,ok=1 skip=parser_generator_not_used,True,False,0.00451513403095305
+copy_size_timing_marker,c39,parser_generator_not_used,fictional_parser_state,not_tested,skip,ok=1 skip=parser_generator_not_used,True,False,0.00451513403095305
+external_parser_truth_not_tested_marker,c39,parser_generator_not_used,fictional_parser_state,not_tested,skip,ok=1 skip=parser_generator_not_used,True,False,0.00451513403095305
+preserve_original_case_baseline,c40,real_ini_not_implemented,sample_section,not_tested,skip,ok=1 skip=real_ini_not_implemented,True,False,0.00456970208324492
+compiler_discovery_checker,c40,real_ini_not_implemented,sample_section,not_tested,skip,ok=1 skip=real_ini_not_implemented,True,False,0.00456970208324492
+c_harness_compile_checker,c40,real_ini_not_implemented,sample_section,not_tested,skip,ok=1 skip=real_ini_not_implemented,True,False,0.00456970208324492
+safety_scope_marker,c40,real_ini_not_implemented,sample_section,not_tested,skip,ok=1 skip=real_ini_not_implemented,True,False,0.00456970208324492
+copy_size_timing_marker,c40,real_ini_not_implemented,sample_section,not_tested,skip,ok=1 skip=real_ini_not_implemented,True,False,0.00456970208324492
+external_parser_truth_not_tested_marker,c40,real_ini_not_implemented,sample_section,not_tested,skip,ok=1 skip=real_ini_not_implemented,True,False,0.00456970208324492
+preserve_original_case_baseline,c41,real_config_not_tested,fake_config_key,not_tested,skip,ok=1 skip=real_config_not_tested,True,False,0.004517915891483426
+compiler_discovery_checker,c41,real_config_not_tested,fake_config_key,not_tested,skip,ok=1 skip=real_config_not_tested,True,False,0.004517915891483426
+c_harness_compile_checker,c41,real_config_not_tested,fake_config_key,not_tested,skip,ok=1 skip=real_config_not_tested,True,False,0.004517915891483426
+safety_scope_marker,c41,real_config_not_tested,fake_config_key,not_tested,skip,ok=1 skip=real_config_not_tested,True,False,0.004517915891483426
+copy_size_timing_marker,c41,real_config_not_tested,fake_config_key,not_tested,skip,ok=1 skip=real_config_not_tested,True,False,0.004517915891483426
+external_parser_truth_not_tested_marker,c41,real_config_not_tested,fake_config_key,not_tested,skip,ok=1 skip=real_config_not_tested,True,False,0.004517915891483426
+preserve_original_case_baseline,c42,real_protocol_not_tested,synthetic_payload,not_tested,skip,ok=1 skip=real_protocol_not_tested,True,False,0.004574981983751059
+compiler_discovery_checker,c42,real_protocol_not_tested,synthetic_payload,not_tested,skip,ok=1 skip=real_protocol_not_tested,True,False,0.004574981983751059
+c_harness_compile_checker,c42,real_protocol_not_tested,synthetic_payload,not_tested,skip,ok=1 skip=real_protocol_not_tested,True,False,0.004574981983751059
+safety_scope_marker,c42,real_protocol_not_tested,synthetic_payload,not_tested,skip,ok=1 skip=real_protocol_not_tested,True,False,0.004574981983751059
+copy_size_timing_marker,c42,real_protocol_not_tested,synthetic_payload,not_tested,skip,ok=1 skip=real_protocol_not_tested,True,False,0.004574981983751059
+external_parser_truth_not_tested_marker,c42,real_protocol_not_tested,synthetic_payload,not_tested,skip,ok=1 skip=real_protocol_not_tested,True,False,0.004574981983751059
+preserve_original_case_baseline,c43,compiler_warning_target_dependence,fake_stream,not_tested,skip,ok=1 skip=compiler_warning_target_dependence,True,False,0.00455071497708559
+compiler_discovery_checker,c43,compiler_warning_target_dependence,fake_stream,not_tested,skip,ok=1 skip=compiler_warning_target_dependence,True,False,0.00455071497708559
+c_harness_compile_checker,c43,compiler_warning_target_dependence,fake_stream,not_tested,skip,ok=1 skip=compiler_warning_target_dependence,True,False,0.00455071497708559
+portability_scope_marker,c43,compiler_warning_target_dependence,fake_stream,not_tested,skip,ok=1 skip=compiler_warning_target_dependence,True,False,0.00455071497708559
+copy_size_timing_marker,c43,compiler_warning_target_dependence,fake_stream,not_tested,skip,ok=1 skip=compiler_warning_target_dependence,True,False,0.00455071497708559
+external_parser_truth_not_tested_marker,c43,compiler_warning_target_dependence,fake_stream,not_tested,skip,ok=1 skip=compiler_warning_target_dependence,True,False,0.00455071497708559
+preserve_original_case_baseline,c44,arm_cross_target_not_tested,demo_bytes,not_tested,skip,ok=1 skip=arm_cross_target_not_tested,True,False,0.004481072071939707
+compiler_discovery_checker,c44,arm_cross_target_not_tested,demo_bytes,not_tested,skip,ok=1 skip=arm_cross_target_not_tested,True,False,0.004481072071939707
+c_harness_compile_checker,c44,arm_cross_target_not_tested,demo_bytes,not_tested,skip,ok=1 skip=arm_cross_target_not_tested,True,False,0.004481072071939707
+portability_scope_marker,c44,arm_cross_target_not_tested,demo_bytes,not_tested,skip,ok=1 skip=arm_cross_target_not_tested,True,False,0.004481072071939707
+copy_size_timing_marker,c44,arm_cross_target_not_tested,demo_bytes,not_tested,skip,ok=1 skip=arm_cross_target_not_tested,True,False,0.004481072071939707
+external_parser_truth_not_tested_marker,c44,arm_cross_target_not_tested,demo_bytes,not_tested,skip,ok=1 skip=arm_cross_target_not_tested,True,False,0.004481072071939707
+preserve_original_case_baseline,c45,x86_local_not_generalized,fake_stream,not_tested,skip,ok=1 skip=x86_local_not_generalized,True,False,0.0044599780812859535
+compiler_discovery_checker,c45,x86_local_not_generalized,fake_stream,not_tested,skip,ok=1 skip=x86_local_not_generalized,True,False,0.0044599780812859535
+c_harness_compile_checker,c45,x86_local_not_generalized,fake_stream,not_tested,skip,ok=1 skip=x86_local_not_generalized,True,False,0.0044599780812859535
+portability_scope_marker,c45,x86_local_not_generalized,fake_stream,not_tested,skip,ok=1 skip=x86_local_not_generalized,True,False,0.0044599780812859535
+copy_size_timing_marker,c45,x86_local_not_generalized,fake_stream,not_tested,skip,ok=1 skip=x86_local_not_generalized,True,False,0.0044599780812859535
+external_parser_truth_not_tested_marker,c45,x86_local_not_generalized,fake_stream,not_tested,skip,ok=1 skip=x86_local_not_generalized,True,False,0.0044599780812859535
+preserve_original_case_baseline,c46,freestanding_caveat,fake_stream,not_tested,skip,ok=1 skip=freestanding_caveat,True,False,0.004444780992344022
+compiler_discovery_checker,c46,freestanding_caveat,fake_stream,not_tested,skip,ok=1 skip=freestanding_caveat,True,False,0.004444780992344022
+c_harness_compile_checker,c46,freestanding_caveat,fake_stream,not_tested,skip,ok=1 skip=freestanding_caveat,True,False,0.004444780992344022
+portability_scope_marker,c46,freestanding_caveat,fake_stream,not_tested,skip,ok=1 skip=freestanding_caveat,True,False,0.004444780992344022
+copy_size_timing_marker,c46,freestanding_caveat,fake_stream,not_tested,skip,ok=1 skip=freestanding_caveat,True,False,0.004444780992344022
+external_parser_truth_not_tested_marker,c46,freestanding_caveat,fake_stream,not_tested,skip,ok=1 skip=freestanding_caveat,True,False,0.004444780992344022
+preserve_original_case_baseline,c47,stdio_file_opacity,fake_stream,not_tested,skip,ok=1 skip=stdio_file_opacity,True,False,0.004525241907685995
+compiler_discovery_checker,c47,stdio_file_opacity,fake_stream,not_tested,skip,ok=1 skip=stdio_file_opacity,True,False,0.004525241907685995
+c_harness_compile_checker,c47,stdio_file_opacity,fake_stream,not_tested,skip,ok=1 skip=stdio_file_opacity,True,False,0.004525241907685995
+portability_scope_marker,c47,stdio_file_opacity,fake_stream,not_tested,skip,ok=1 skip=stdio_file_opacity,True,False,0.004525241907685995
+copy_size_timing_marker,c47,stdio_file_opacity,fake_stream,not_tested,skip,ok=1 skip=stdio_file_opacity,True,False,0.004525241907685995
+external_parser_truth_not_tested_marker,c47,stdio_file_opacity,fake_stream,not_tested,skip,ok=1 skip=stdio_file_opacity,True,False,0.004525241907685995
+preserve_original_case_baseline,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+compiler_discovery_checker,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+c_harness_compile_checker,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+fgetc_eof_policy_observer,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+char_signedness_marker,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+feof_ferror_policy_marker,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+copy_size_timing_marker,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+naive_char_eof_marker,c48,naive_char_eof_char_narrow,demo_bytes,error,expected_fail,ok=0 naive_char_eof_char_narrow,False,True,0.004434966016560793
+preserve_original_case_baseline,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+compiler_discovery_checker,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+c_harness_compile_checker,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+fgetc_eof_policy_observer,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+feof_ferror_policy_marker,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+copy_size_timing_marker,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+naive_char_eof_marker,c49,naive_feof_before_read,fake_stream,error,expected_fail,ok=0 naive_feof_before_read,False,True,0.004437088966369629
+preserve_original_case_baseline,c50,naive_truncation_as_success,synthetic_token,error,expected_fail,ok=0 naive_truncation_as_success,False,True,0.004425684921443462
+compiler_discovery_checker,c50,naive_truncation_as_success,synthetic_token,error,expected_fail,ok=0 naive_truncation_as_success,False,True,0.004425684921443462
+c_harness_compile_checker,c50,naive_truncation_as_success,synthetic_token,error,expected_fail,ok=0 naive_truncation_as_success,False,True,0.004425684921443462
+copy_size_timing_marker,c50,naive_truncation_as_success,synthetic_token,error,expected_fail,ok=0 naive_truncation_as_success,False,True,0.004425684921443462
+naive_char_eof_marker,c50,naive_truncation_as_success,synthetic_token,error,expected_fail,ok=0 naive_truncation_as_success,False,True,0.004425684921443462
+preserve_original_case_baseline,c51,naive_ctype_negative,demo_bytes,error,expected_fail,ok=0 naive_ctype_negative,False,True,0.00445485208183527
+compiler_discovery_checker,c51,naive_ctype_negative,demo_bytes,error,expected_fail,ok=0 naive_ctype_negative,False,True,0.00445485208183527
+c_harness_compile_checker,c51,naive_ctype_negative,demo_bytes,error,expected_fail,ok=0 naive_ctype_negative,False,True,0.00445485208183527
+ctype_policy_marker,c51,naive_ctype_negative,demo_bytes,error,expected_fail,ok=0 naive_ctype_negative,False,True,0.00445485208183527
+copy_size_timing_marker,c51,naive_ctype_negative,demo_bytes,error,expected_fail,ok=0 naive_ctype_negative,False,True,0.00445485208183527
+naive_char_eof_marker,c51,naive_ctype_negative,demo_bytes,error,expected_fail,ok=0 naive_ctype_negative,False,True,0.00445485208183527
+preserve_original_case_baseline,c52,naive_getc_side_effect,fake_stream,error,expected_fail,ok=0 naive_getc_side_effect,False,True,0.004450443899258971
+compiler_discovery_checker,c52,naive_getc_side_effect,fake_stream,error,expected_fail,ok=0 naive_getc_side_effect,False,True,0.004450443899258971
+c_harness_compile_checker,c52,naive_getc_side_effect,fake_stream,error,expected_fail,ok=0 naive_getc_side_effect,False,True,0.004450443899258971
+getc_getchar_scope_marker,c52,naive_getc_side_effect,fake_stream,error,expected_fail,ok=0 naive_getc_side_effect,False,True,0.004450443899258971
+copy_size_timing_marker,c52,naive_getc_side_effect,fake_stream,error,expected_fail,ok=0 naive_getc_side_effect,False,True,0.004450443899258971
+naive_char_eof_marker,c52,naive_getc_side_effect,fake_stream,error,expected_fail,ok=0 naive_getc_side_effect,False,True,0.004450443899258971
+preserve_original_case_baseline,c53,naive_char_signedness_assumed,demo_bytes,error,expected_fail,ok=0 naive_char_signedness_assumed,False,True,0.004431716864928603
+compiler_discovery_checker,c53,naive_char_signedness_assumed,demo_bytes,error,expected_fail,ok=0 naive_char_signedness_assumed,False,True,0.004431716864928603
+c_harness_compile_checker,c53,naive_char_signedness_assumed,demo_bytes,error,expected_fail,ok=0 naive_char_signedness_assumed,False,True,0.004431716864928603
+char_signedness_marker,c53,naive_char_signedness_assumed,demo_bytes,error,expected_fail,ok=0 naive_char_signedness_assumed,False,True,0.004431716864928603
+copy_size_timing_marker,c53,naive_char_signedness_assumed,demo_bytes,error,expected_fail,ok=0 naive_char_signedness_assumed,False,True,0.004431716864928603
+naive_char_eof_marker,c53,naive_char_signedness_assumed,demo_bytes,error,expected_fail,ok=0 naive_char_signedness_assumed,False,True,0.004431716864928603

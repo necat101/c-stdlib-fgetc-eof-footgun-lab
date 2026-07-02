@@ -1,0 +1,359 @@
+{
+  "story": {
+    "by": "todsacerdoti",
+    "descendants": 95,
+    "id": 36788206,
+    "kids": [
+      36789114,
+      36790568,
+      36789176,
+      36789330,
+      36794866,
+      36789752,
+      36790672,
+      36794282,
+      36790369,
+      36789483,
+      36791035,
+      36797438,
+      36789334,
+      36799109,
+      36796253,
+      36793137,
+      36790963,
+      36793484,
+      36789853
+    ],
+    "score": 138,
+    "time": 1689781190,
+    "title": "Simply Parse in C",
+    "type": "story",
+    "url": "https://pencil.toast.cafe/bunker-labs/simply-parse-in-c"
+  },
+  "comments": [
+    {
+      "id": 36789114,
+      "by": "jcranmer",
+      "text": "Quiz time, what&#x27;s the bug in this C code:<p><pre><code>  int parse_until(FILE *src, char *ptr, ssize_t maxlen, const char *s) {\n    int out = 0;\n    while (out &lt; maxlen) {\n        *ptr = fgetc(src);\n        if (*ptr == EOF) { &#x2F;&#x2F; hit error while scanning\n            *ptr = 0;\n            return ferror(src) ? -out : out;\n        } else if (strchr(s, *ptr)) {\n            *ptr = 0;\n            return out;\n        }\n        ptr++; out++;\n    }\n    &#x2F;&#x2F; we only make it here if we hit maxlen\n    (*--ptr) = 0;\n    int skipped = parse_skipwhile(src, s);\n    if (skipped &gt; 0) {\n        return out + skipped; &#x2F;&#x2F; errors are negative, eof is ok\n    }\n    return ferror(src) ? (skipped - out) : (out - skipped);\n  }\n</code></pre>\nHint: it relies on implementation-defined behavior such that it (mostly) works on x86 but not on ARM.<p>(The fact that it silently clips the string if it&#x27;s overlong is annoying, but it&#x27;s not what I was thinking).<p>So EOF is defined as -1. Depending on how the environment chooses to define char, one of two things can happen. On systems like x86 where char is signed, it&#x27;s impossible to read a byte value of 0xff, as it is confused with EOF. If instead you&#x27;re on a system like ARM where char is unsigned, then you can never read EOF.",
+      "depth": 0
+    },
+    {
+      "id": 36790144,
+      "by": "Joker_vD",
+      "text": "What&#x27;s even with this style of code that seems to be trying to save up on local variables? It instead writes directly into the output buffer&#x27;s pointer then immediately re-reads the value back from there and then performing the relevant logic (which may include un-writing the value from the buffer). Memory reads aren&#x27;t that easily optimized away and this style easily leads to logic errors just like this one.<p>Also, I think you got the &quot;what will work&quot; question backwards with signed&#x2F;unsigned. MSVC on x86&#x2F;x64 has signed char and so, e.g., &quot;isupper(c = fgetc(f))&quot; segfaults on reading a non-ASCII char; and similarly in this case reading &quot;\u044f&quot; from a Win-1251-encoded file (or &quot;\u00ff&quot; from a Win-1252-encoded file) will be treated as (premature) EOF.",
+      "depth": 1
+    },
+    {
+      "id": 36793298,
+      "by": "lelanthran",
+      "text": "I dunno about this style of code, it looks hard to follow :&#x2F;<p>&gt; No newlines in keys, values, or section names. Empty values are not allowed. Comments only on their own lines (minus whitespace). Whitespace-insensitive (whitespace at the start of line, end of line, around the \u201c=\u201d, is all ignored). No need for a terminating newline either.\nOh that&#x27;s more than most C ini parsers do? Isn&#x27;t that convenient<p>Nonsense. My ini parser has fewer restrictions (only one, on line length) and looks nothing like that unreadable mess.<p>Maybe unrelated, but I&#x27;m pretty certain I&#x27;ve seen gcc warnings when assigning ints to chars, unsigned or otherwise",
+      "depth": 2
+    },
+    {
+      "id": 36790783,
+      "by": "sltkr",
+      "text": "The compiler is able to warn you about this:<p><pre><code>    &lt;source&gt;:8:18: warning: comparison is always false due to limited range of data type [-Wtype-limits]\n    8 |         if (*ptr == EOF) {\n</code></pre>\nOf course this warning only happens when you target ARM, so I can imagine it&#x27;s still hard to catch if you do all your development on x86, and only occasionally cross-compile to ARM without heeding compiler warnings.",
+      "depth": 1
+    },
+    {
+      "id": 36794383,
+      "by": "achates",
+      "text": "A good reason to always build with warnings as errors.",
+      "depth": 2
+    },
+    {
+      "id": 36791861,
+      "by": "jstimpfle",
+      "text": "The bug is that it&#x27;s missing abstractions. 1) reading directly from a FILE. 2) Saving local state through a pointer (ptr). 3) weird way to report back the out state, in case of EOF can&#x27;t distinguish between ferror or not.\n4) Probably it would be better to not check for errors right away -- just share a common path with EOF everywhere, and check for I&#x2F;O errors only at the very end.\n5) What is the use of this function? Not sure what&#x27;s the point, it seems unergonomic. Probably better just code one loop for e.g. names ([_a-z][_a-z0-9]*) and integers &#x2F; floats etc.\n6) What&#x27;s with the strange (*--ptr), overwriting previous work. Another bug waiting to happen.\n7) Why are we returning out + skipped? Returning the consumed characters? That could just be coded in the parser input abstraction (where you would also keep track of the current file offset &#x2F; possibly line and column (but you can compute those when you need them)).\n8) What about the ferror(src) ? (skipped - out) : (out - skipped)?\n9) 3 locations where a zero-terminator is written, when there should be _at most_ 1 location, but probably none.<p>If the code wouldn&#x27;t do 2), the bug you describe would probably never have happened. The return value from fgetc() is int, not char. It has to be larger than char to be able to return a char as well as EOF.<p>I would probably code something along the lines of<p><pre><code>    void identifier(Parser *parser)\n    {\n        My_String_Builder *builder = get_string_builder(parser);\n        reset_string_builder(builder);\n        for (;;)\n        {\n            string_builder_push(builder, c);\n            if (! next_byte(parser))\n                break;\n            int c = parser_get(parser);           \n            if (!(is_alpha(c) || c == &#x27;_&#x27; || ...))\n                break;\n        }\n        String *string = string_builder_finalize(builder);\n\n        &#x2F;&#x2F; check string builder &quot;overflow&quot; &#x2F; too long &#x2F; further ",
+      "depth": 1
+    },
+    {
+      "id": 36797415,
+      "by": "bibanez",
+      "text": "Isn&#x27;t this c++ not c, because in c there is no string class?",
+      "depth": 2
+    },
+    {
+      "id": 36789913,
+      "by": "Someone",
+      "text": "&gt; Hint: it relies on implementation-defined behavior<p>I don\u2019t think so.<p><i>fgetc</i> returns an <i>int</i> (<a href=\"https:&#x2F;&#x2F;en.cppreference.com&#x2F;w&#x2F;c&#x2F;io&#x2F;fgetc\" rel=\"nofollow noreferrer\">https:&#x2F;&#x2F;en.cppreference.com&#x2F;w&#x2F;c&#x2F;io&#x2F;fgetc</a>) and <i>EOF</i> is an <i>int</i> (<a href=\"https:&#x2F;&#x2F;en.cppreference.com&#x2F;w&#x2F;c&#x2F;io\" rel=\"nofollow noreferrer\">https:&#x2F;&#x2F;en.cppreference.com&#x2F;w&#x2F;c&#x2F;io</a>)<p>So,<p><pre><code>   *ptr = fgetc(src);\n</code></pre>\ndiscards part of the result of <i>fgetc</i>.<p>If my C isn\u2019t too rusty, that means the code can\u2019t discriminate between hitting end of file and reading some byte value from the files (AFAIK <i>EOF</i> is -1 on most systems, so that value would often be 0xFF)",
+      "depth": 1
+    },
+    {
+      "id": 36790070,
+      "by": "jcranmer",
+      "text": "EOF being -1 means that if (*ptr == EOF) can <i>never</i> fire if *ptr can only take on the values 0..255 [i.e., char is unsigned] as opposed to -128..127 [i.e., char is signed]. Whether or not char is signed or unsigned is implementation-defined.",
+      "depth": 2
+    },
+    {
+      "id": 36789885,
+      "by": "634636346",
+      "text": "This (distinguishing -1 from a character value when char is unsigned) is one of the reasons character literals in C have type int instead of char (C++ changed them to char.) Note the return type of getchar().",
+      "depth": 1
+    },
+    {
+      "id": 36792921,
+      "by": "atahanacar",
+      "text": "&gt;fgetc() reads the next character from stream and returns it as an unsigned char cast to an int, or EOF on end of file or error.<p>&gt;getc() is equivalent to fgetc() except that it may be implemented as a macro which evaluates stream more than once.<p>&gt;getchar() is equivalent to getc(stdin).",
+      "depth": 2
+    },
+    {
+      "id": 36792588,
+      "by": "WesolyKubeczek",
+      "text": "One thing I&#x27;m seeing: fgetc returns an int, so on a big-endian architecture the `*ptr = fgetc(src);` might yield even more interesting results.<p>Then, that fgetc() returns EOF on either an EOF or error is its major weakness \u2014 mixing in data and control all in-band \u2014 one is supposed to check with feof() and ferror() which of those two have happened, and if neither is true, then it&#x27;s a data byte that just happens to be equal to the EOF constant. (This makes it quite pessimal when you are reading in a file that happens to contain lots of bytes equal to EOF, though).<p>&gt; If instead you&#x27;re on a system like ARM where char is unsigned, then you can never read EOF.<p>Then you should probably use an intermediate variable which is a proper int, gives you a surefire way to tell 0x000000ff and 0xffffffff apart.<p>But it&#x27;s all gotchas like this which make me cringe every time someone suggests C is oh so very good and &quot;simple&quot;, or even (gasp!) &quot;convenient&quot; to work with strings in general and text in particular. It&#x27;s anything but. Hell, maybe it was better than alternatives back in some 1976, but then awk and Perl got invented, and Python followed soon after.",
+      "depth": 1
+    },
+    {
+      "id": 36790509,
+      "by": "kabdib",
+      "text": "char cannot legally represent EOF (as you point out). This doesn&#x27;t really have anything to do with ARM, though; for instance, the ARM compiler I use has command-line options and pragmas that control whether char is signed or unsigned. Char is just too small.<p>The type of &#x27;out&#x27; is a different type than ssize_t, which may not matter for the practical ranges involved in parsing a file, but it certainly a bad sign.<p>Writes to memory it doesn&#x27;t own if maxlen == 0 (unlikely, but who knows?)<p>Additionally: calling strchr on every input character is crazy. Frankly, the same applies to fgetc.",
+      "depth": 1
+    },
+    {
+      "id": 36789556,
+      "by": "dleslie",
+      "text": "Ah, implicit type conversions being a footgun yet again.<p><pre><code>    int fgetc( FILE *stream );\n</code></pre>\nBut the retval is treated as a char.",
+      "depth": 1
+    },
+    {
+      "id": 36791022,
+      "by": "kevin_thibedeau",
+      "text": "The retval is an int. It only gets treated as a char if it isn&#x27;t EOF. The caller is supposed to know this and do the right thing rather than blindly downcasting. This is more apparent with the wide char library where there is a special wint_t with the sole purpose of serving as a return value that represents a wchar_t or WEOF.",
+      "depth": 2
+    },
+    {
+      "id": 36791774,
+      "by": "mananaysiempre",
+      "text": "AFAICS this is actually potential UB on most implementations: not only does fgetc() return -1 as an int in the failure case, it returns the byte as <i>unsigned</i> char in the success case. So on an implementation that defines plain char to have the same size and representation as <i>signed</i> char (as x86 does), reading a byte beyond SCHAR_MAX causes UB through signed overflow on the first line of the loop.<p>(This is a close relative of the well-known footgun that the is*() functions from &lt;ctype.h&gt; accept an <i>unsigned</i> char value as an int, and it\u2019s completely valid\u2014though rare in practice\u2014for them to blow up when passed, say, &quot;\\xFF&quot;[0] instead of ((const unsigned char *)&quot;\\xFF&quot;)[0] on an implementation with CHAR_BIT==8 and SCHAR_MIN&lt;0.)",
+      "depth": 1
+    },
+    {
+      "id": 36792147,
+      "by": "LegionMammal978",
+      "text": "Overflow from signed <i>arithmetic</i> always results in UB. But an unsigned-to-signed <i>conversion</i> outside the range of the target type just results in implementation-defined behavior; see C17 \u00a76.3.1.3 (&quot;Signed and unsigned integers&quot;). And most people these days (including me) take the simple approach of not supporting any implementation that doesn&#x27;t just perform two&#x27;s-complement wrapping for all conversions.",
+      "depth": 2
+    },
+    {
+      "id": 36789244,
+      "by": "gsliepen",
+      "text": "Another bug: if `maxlen &lt;= 0`, then it will overwrite the character <i>before</i> the start of `ptr`. And then there&#x27;s the infinite loop if `maxlen &gt; INT_MAX` on 64-bit machines. And maybe `out + skipped` can wrap as well?",
+      "depth": 1
+    },
+    {
+      "id": 36789942,
+      "by": "NobodyNada",
+      "text": "One more: if an error occurs while reading the first character, the function returns -out = 0, which violates the documented behavior that errors are negative, and means a caller can\u2019t distinguish between a failing to read and reading an empty file.",
+      "depth": 2
+    },
+    {
+      "id": 36789434,
+      "by": "jcranmer",
+      "text": "maxlen is meant to be a constant provided by a #define, so I wouldn&#x27;t be worried about things going haywire if maxlen is a weird value.<p>But C-like code in general makes me nervous in parsers, since there&#x27;s many ways things can go wrong and C is inherently fail-deadly if you make a mistake.",
+      "depth": 2
+    },
+    {
+      "id": 36797557,
+      "by": "dalke",
+      "text": "Years ago I ported some software from IRIX to some Linux-based OS. There were a few differences in the result. I eventually tracked it down to how on IRIX char is unsigned while the Linux-based OS used signed char.<p>The program used a &#x27;char&#x27; to store the value of the formal atomic charge of an atom, which is typically 0, but for the sorts of chemistry I deal with can be +1, +2, -1, or -2, so it makes sense to allocate only 8 bits to store the &#x27;char&#x27;ge. :)<p>On IRIX, where they had deployed the code for years, the charges were actually being interpreted as 0, +1, +2, 255, and 254.<p>Going back to the code example you gave, isn&#x27;t there also an issue if read failure occurs on the first byte? Then `out` is 0, returning -0, which is 0, giving no way for the caller to distinguish between EOF and read failure.",
+      "depth": 1
+    },
+    {
+      "id": 36790445,
+      "by": "zh3",
+      "text": "That&#x27;s a simple case, I&#x27;ve seen much worse because of endianess and different archs have different conventions for whether char is signed or unsigned by default (common these days with arm&#x2F;X86). Any C programmer who&#x27;s coded for X86 and ARM will know what the rules are and how not to break them (I&#x27;d like to hope, anyway).",
+      "depth": 1
+    },
+    {
+      "id": 36790568,
+      "by": "luizfelberti",
+      "text": "Cute, now do it with UTF-8 support.<p>&gt; People are terrified of parsers and parsing<p>And rightfully so. People who aren&#x27;t afraid of them generally fail to understand all of the ways in which parsing can show fractal complexity, and will mostly stick to toy examples like this INI parser to justify their positions.<p>If you&#x27;re gonna argue that parsing is simple, the bare minimum I&#x27;d want to see implemented is a context-sensitive grammar with unbounded lookaheads (or at the very least, that is capable of handling more than one token of lookahead), with proper support for Unicode, and actual error resilience (not what this article calls error resilience)<p>If you manage to do all that and can still call what you did &quot;simple&quot; without having completely deluded yourself, congratulations, I hope to be on your level some day.<p>PS1: I won&#x27;t even go into the plethora of security issues originating from crappy parsers, especially those written in C<p>PS2: Let&#x27;s also leave aside any matters related to correctness and validation of parsers, which are notoriously not by any means &quot;simple&quot;.<p>PS3: Or generating decent errors for that matter.",
+      "depth": 0
+    },
+    {
+      "id": 36791937,
+      "by": "jstimpfle",
+      "text": "UTF-8 was designed so that you don&#x27;t have to worry about it. Supporting UTF-8 in a parser is trivial, basically just parse as if it were ASCII but don&#x27;t barf on the bytes &gt;= 128.<p>As long as all your delimiter chars are ASCII, it just works.<p>Errors in C are usually because of missing abstractions or the wrong approach. C gives you data layout, flow control, and functions, you can go a long long way with just that.<p>&gt; unbounded lookaheads<p>If you want to require that, you get what you deserve. But implementing it is just a matter of putting a queue of tokens in front of your parser that supports look(n) separately from consume().",
+      "depth": 1
+    },
+    {
+      "id": 36796925,
+      "by": "_gabe_",
+      "text": "&gt; Cute, now do it with UTF-8 support.<p>I see this type of sentiment a lot and I&#x27;m not sure why this exists. Maybe it&#x27;s because there were a bunch of formats in the past and it made it more difficult? Idk.<p>Anyways, I finally decided to &quot;bite the bullet&quot; and prepared a solid week to finally do the &quot;nitty gritty&quot; of writing a UTF-8 validator&#x2F;logging library. Turns out, it was super easy and took me like an hour to read through the RFC and maybe 2 more hours to write a simple implementation.<p>For anyone that&#x27;s curious, give it a read here[0], it&#x27;s surprisingly readable and the format is very simple <i>and</i> elegant. I don&#x27;t say simple as in dumb either, I say simple as in they made the problem as simple as it needs to be with no unneeded complexity, and it&#x27;s a breath of fresh air.<p>Also, it&#x27;s written in such a way that any valid ASCII is valid UTF-8. So at the very least, you can just check if you encounter any bytes with the highest bit set in the string before parsing. If that&#x27;s the case you can throw an error saying you don&#x27;t support UTF-8 and avoid parsing potentially invalid data (not that it&#x27;s particularly difficult to validate the UTF-8 if you want to).<p>[0]: <a href=\"https:&#x2F;&#x2F;datatracker.ietf.org&#x2F;doc&#x2F;html&#x2F;rfc3629#section-3\" rel=\"nofollow noreferrer\">https:&#x2F;&#x2F;datatracker.ietf.org&#x2F;doc&#x2F;html&#x2F;rfc3629#section-3</a>",
+      "depth": 1
+    },
+    {
+      "id": 36797439,
+      "by": "pjmlp",
+      "text": "Have you validated that simple implementation with anything besides English?",
+      "depth": 2
+    },
+    {
+      "id": 36790657,
+      "by": "eatonphil",
+      "text": "Can&#x27;t parsers pretty easily handle UTF-8 if you just consider identifiers (and strings) as bags of bytes?",
+      "depth": 1
+    },
+    {
+      "id": 36790859,
+      "by": "luizfelberti",
+      "text": "Depends on where you draw the line of what a parser is:<p>- If the parser is &quot;the thing that comes after the lexer&quot; then all of this is abstracted away by the lexer and you can just treat it as a span of bytes;<p>- If the parser is &quot;everything that needs to be implemented to correctly transduce the input sequence into a tree&quot;, then you need to implement this yourself or have a lexer that handles this for you, usually done by having a tiny UTF-8 codepoint recognizing FSM in your lexer (UTF-8 is a self-synchronizing code, which makes this part easier) and ignoring the existence of graphemes.<p>Most people, however, shy away from implementing a parser &quot;all the way down to the bytes&quot; and properly handling UTF-8 as a formal language. Most lean on a lexer abstracting this away. Ditto for context-sensitivity.<p>Recently Rust&#x27;s regex engine underwent a major overhaul, and burntsushi wrote a blog post[0] about doing the &quot;all the way to the bytes&quot; thing in the new regex engine, I highly recommend the read:<p>[0] <a href=\"https:&#x2F;&#x2F;blog.burntsushi.net&#x2F;regex-internals&#x2F;#nfa-optimization-minimal-utf-8-automata\" rel=\"nofollow noreferrer\">https:&#x2F;&#x2F;blog.burntsushi.net&#x2F;regex-internals&#x2F;#nfa-optimizatio...</a>",
+      "depth": 2
+    },
+    {
+      "id": 36790778,
+      "by": "Joker_vD",
+      "text": "&gt; a context-sensitive grammar with unbounded lookaheads<p>You may want to look at chibicc, a toy (but self-hosting) C compiler written in C, which treats C grammar as if it was pretty much that.<p>Of course, the sane way is to not invent languages that can be naturally described only by a context-sensitive grammar with unbounded lookahead.",
+      "depth": 1
+    },
+    {
+      "id": 36790955,
+      "by": "luizfelberti",
+      "text": "Agreed on all counts, except with the remark that even with sane grammars unbounded lookahead will still appear if you want to have IDE-grade error resilience.<p>But I wholeheartedly agree with the sentiment of &quot;don&#x27;t make the grammar look like Scala&quot; &lt;3",
+      "depth": 2
+    },
+    {
+      "id": 36792057,
+      "by": "aappleby",
+      "text": "I can parse all of GCC&#x27;s C torture tests with basic UTF8 support in my &quot;toy&quot; PEG-based parser, does that count?",
+      "depth": 1
+    },
+    {
+      "id": 36797528,
+      "by": "defen",
+      "text": "Is your parser available anywhere?",
+      "depth": 2
+    },
+    {
+      "id": 36792316,
+      "by": "mrkeen",
+      "text": "&gt; I hope to be on your level some day<p>Sometimes you just haven&#x27;t met the right abstraction yet.  I&#x27;ll be that guy talking about parser combinators hopefully before the rest of this thread fills up with them.  I don&#x27;t think my parser does everything in your bare minimum (I haven&#x27;t really thought about utf-8!) but it does do some other pretty advanced stuff.  For example it leans on white-space pretty hard to figure things out.  No curly braces or semicolons, and parentheses are only for precedence, not function application.<p>What my parser does do:<p>* backtracking&#x2F;alternatives<p>* Some context-sensitivity, in-so-far as it can tell a negate from a minus.<p>Where it got a little hard:<p>* I realised I was parsing division the wrong way.  a&#x2F;b&#x2F;c&#x2F;d became a&#x2F;(b&#x2F;(c&#x2F;d)), not the other way around.<p>Where it got medium hard:\n * Distinguishing unary minus from binary minus.  I thought it would be really hard, but I only needed to look at the previous token to decide whether something was a TokNegate or a TokMinus.<p>Where it got hard:<p>* White-space&#x2F;indentation sensitivity.  I needed to first calculate the line-breaks and make that information (gathered during lexing) available during parsing.<p>Where it got really hard:<p>* LEARNING how to factor out the left-recursion.  There were times when I literally thought it was impossible.  I knew about &#x27;precedence&#x27; in the back of my mind, but I didn&#x27;t realise how the concept mapped to the code yet.  By example: one sumExpression is (many or one productExpressions separated-by-&#x27;+&#x27;), and one productExpression is (many or one unaryExpression separated-by-&#x27;*&#x27;), and so on.  You don&#x27;t end up in an infinite-parse-loop if you try to parse the least-tightly-binding expressions first (which just seemed so counterintuitive that I guess I never tried?).<p>But I&#x27;ve yet to say why I like parser combinators so much (and think they&#x27;r",
+      "depth": 1
+    },
+    {
+      "id": 36789176,
+      "by": "blueblob",
+      "text": "I don&#x27;t know if I agree with the premise:<p>&gt; People are terrified of parsers and parsing<p>But this implementation of a reduced feature set version of .ini file parsing does not convince me that I should write my own parser instead of using one that implements a more full feature set<p>&gt; No newlines in keys, values, or section names. Empty values are not allowed. Comments only on their own lines (minus whitespace). Whitespace-insensitive (whitespace at the start of line, end of line, around the \u201c=\u201d, is all ignored). No need for a terminating newline either.<p>I think it&#x27;s reasonable that people want to use a parser that has better error handling and gives an idea of where the ini file may have parsing problems than just a barebones implementation such as this provides.<p>I also think that using a library for parsing instead of writing your own parser does not imply that you are scared of parsing.",
+      "depth": 0
+    },
+    {
+      "id": 36790120,
+      "by": "lylejantzi3rd",
+      "text": "&gt; But this implementation of a reduced feature set version of .ini file parsing does not convince me that I should write my own parser instead of using one that implements a more full feature set<p>A performance comparison on a large ini file might.<p>You may want to take the time to watch this video[0]. In it, Andreas Fredriksson walks though his reasoning for writing his own parser instead of using the standard json parser.<p>[0]: <a href=\"https:&#x2F;&#x2F;vimeo.com&#x2F;644068002\" rel=\"nofollow noreferrer\">https:&#x2F;&#x2F;vimeo.com&#x2F;644068002</a>",
+      "depth": 1
+    },
+    {
+      "id": 36790513,
+      "by": "dezgeg",
+      "text": "Performance comparison of this code might not, however, as fgetc() based parsing is not efficient. (Each call takes a lock in the FILE object).",
+      "depth": 2
+    },
+    {
+      "id": 36789227,
+      "by": "delusional",
+      "text": "I don&#x27;t  think the author is necessarily aiming at purpose built file parsers with that statement, but rather &quot;parser generators&quot; like ANTLR.",
+      "depth": 1
+    },
+    {
+      "id": 36789330,
+      "by": "notbeuller",
+      "text": "I don&#x27;t think I&#x27;ve ever seen ungetc() used in production code.<p>I appreciate the &quot;do it yourself&quot; thing - but in 2023 unless you&#x27;re building a product for a known ascii system, you&#x27;re setting yourself up for pain when your code is run in San Jos\u00e9,",
+      "depth": 0
+    },
+    {
+      "id": 36789773,
+      "by": "NikkiA",
+      "text": "&gt;  I don&#x27;t think I&#x27;ve ever seen ungetc() used in production code.<p>I have, I wish I hadn&#x27;t, but there we go.<p>I&#x27;d rank it up there with f77 return labels as being coding clusterfucks.",
+      "depth": 1
+    },
+    {
+      "id": 36793067,
+      "by": "dfox",
+      "text": "ungetc() exists for exactly this application. But when you want more abstract input stream than FILE* you have to reimplement that yourself on higher layer. Ironically even libc implementation needs an more generic abstraction to implement scanf() and sscanf() (ie. you either have two separate implementations of these or don&#x27;t internally use ungetc())",
+      "depth": 1
+    },
+    {
+      "id": 36794866,
+      "by": "benhoyt",
+      "text": "This looks interesting. I created and maintain a library for INI parsing that got surprisingly popular -- it&#x27;s tiny, so is good for embedded systems. This API has a very similar feel to mine, including the callback for every key&#x2F;value pair with a void* userdata. <a href=\"https:&#x2F;&#x2F;github.com&#x2F;benhoyt&#x2F;inih\">https:&#x2F;&#x2F;github.com&#x2F;benhoyt&#x2F;inih</a>",
+      "depth": 0
+    },
+    {
+      "id": 36789752,
+      "by": "NikkiA",
+      "text": "I don&#x27;t really understand this, I&#x27;m comfortable enough programming in C, but I find it the least suited to parsing behaviour compared to pretty much every other higher-level language. In particular, I find parser combinators (be it in lisps, MLs, haskell) to be infinitely more approachable and mentally managable than anything easily doable in C.<p>(Yes, you can do parser combinators in C, but it&#x27;s very very ugly unless you stick to clang and enable block support).<p>If anything I&#x27;d expect to be told to use a high(er) level language for parsing as a front end to C code if needed.",
+      "depth": 0
+    },
+    {
+      "id": 36789854,
+      "by": "Izkata",
+      "text": "&gt; I don&#x27;t really understand this<p>If you just jumped to the code, it&#x27;s in the first 2.5 sentences:<p>&gt; People are terrified of parsers and parsing. To the point of using magical libraries with custom syntaxes to learn just to get started. In the hopes of completely shattering this preconception<p>Seems mostly to me about making parsing less &quot;magical&quot; for people who don&#x27;t understand what&#x27;s really going on.",
+      "depth": 1
+    },
+    {
+      "id": 36792535,
+      "by": "mrkeen",
+      "text": "I agree with your description of TFA&#x27;s goal, but I don&#x27;t think the article hits that goal.<p>Parent is right in that other approaches (parser combinators) can actually make parsing less scary.",
+      "depth": 2
+    },
+    {
+      "id": 36790672,
+      "by": "UncleOxidant",
+      "text": "&gt; People are terrified of parsers and parsing<p>As if parsing in C is going to make them less terrified.",
+      "depth": 0
+    },
+    {
+      "id": 36794282,
+      "by": "jheriko",
+      "text": "Good to see someone avoiding horrible parser generators, even if the code is ugly, poorly styled, and bug prone.<p>&quot;In short, there are a few reasons that parsing is a mess, and none of those reasons are actually resolvable by parser generators.&quot;<p>I&#x27;m pretty sure this is untrue &#x2F;and&#x2F; part of the problem. Build quality on these tools is appalling...",
+      "depth": 0
+    },
+    {
+      "id": 36790369,
+      "by": "Twirrim",
+      "text": "I&#x27;m not particularly familiar with C<p><pre><code>    &#x2F;&#x2F; if the callback returns non-zero, parsing will stop\n    typedef int (*callback)(const char*, const char*, const char*, void*);\n</code></pre>\nHow does that typedef ensure the behaviour mentioned in the comment, or are they unrelated?",
+      "depth": 0
+    },
+    {
+      "id": 36790434,
+      "by": "woodruffw",
+      "text": "It doesn\u2019t; it\u2019s a convention that the programmer is expected to honor. You could pass in a different function pointer instead (or something that isn\u2019t a function pointer at all), and the behavior would be undefined.",
+      "depth": 1
+    },
+    {
+      "id": 36789483,
+      "by": "gizmo686",
+      "text": "People are terrified of writing parsers, because parsers are a major source vulnerabilities. Particularly when implemented in memory unsafe languages.",
+      "depth": 0
+    },
+    {
+      "id": 36792238,
+      "by": "jstimpfle",
+      "text": "Total hogwash. It&#x27;s extremely easy to write parsers in a safe way. I&#x27;ve done a few and can do it in my sleep. Reading chars one by one in the lexer, reading tokens one by one in the parser. Pushing stuff on stacks. The &quot;dangerous&quot; parts can be reduced to a dozen lines.<p>Coding in C doesn&#x27;t mean that you can&#x27;t code function abstractions. Instead of storing things through pointers with pointer arithmetic and indexing all over the place, and doing manual bounds checks everywhere, you code a few functions like push_char(), push_token() etc.",
+      "depth": 1
+    },
+    {
+      "id": 36797472,
+      "by": "pjmlp",
+      "text": "True in theory, that is why given my Turbo Basic, Turbo Pascal, Modula-2 background, when I code in C, I do exactly that.<p>Follow pseudo ADT (Abstract Data Types) approach, with the classic <i>modulename_function()</i> pattern, everything that shouldn&#x27;t be exposed is marked as <i>static</i> symbols on the implementation file, and for the few cases where there is a possible performance impact using ADTs, there is one or other macro.<p>However, that is not how most C developers program, regardless of how many books, ACCU and The C Programmers Journal articles, and conference talks on how to write proper C have been written.",
+      "depth": 2
+    },
+    {
+      "id": 36791035,
+      "by": "graphviz",
+      "text": "The difficulty of implementing parsers (for the majority of programmers or engineers) is one of the tragedies of computer science. It is a very well developed theory and apparently it is too hard to deliver in a usable form without becoming one of those &quot;to bake an apple pie you need to invent the universe&quot; experiences. I just wanted a pie! Like the html-ish parser in Graphviz:<p><pre><code>  bison -y -Wno-yacc -dv ..&#x2F;..&#x2F;lib&#x2F;common&#x2F;htmlparse.y -o htmlparse.c\n  ..&#x2F;..&#x2F;lib&#x2F;common&#x2F;htmlparse.y: warning: 2 shift&#x2F;reduce conflicts [-Wconflicts-sr]\n  ..&#x2F;..&#x2F;lib&#x2F;common&#x2F;htmlparse.y: note: rerun with option &#x27;-Wcounterexamples&#x27; to generate conflict counterexamples\n</code></pre>\nNoted.<p>This partially explains the success of languages like XML, JSON and YAML as alternatives to writing your own parser.",
+      "depth": 0
+    },
+    {
+      "id": 36793314,
+      "by": "dfox",
+      "text": "The trick for \u201clets hand write a parser, it is simple\u201d is in coming up with grammar that is either LL(1) or slight superset of that that can still be parsed by recursive descent with hand rolled deconflicting rules (prime example of that is if-else in C). The issue with that is you cannot just take an arbitrary context-free grammar with attached semantics and mechanically transform it into LL(1) form, because while doing that you are moving production rules around and thus you lose any kind of semantics that were originally attached to them. This is the reason why the parser generators tend to be (LA)LR, you can produce such parser for wide (albeit in practice ill-defined) subset of context-free grammars purely mechanically without having to change the meaning of the attached semantic rules (typically represented as a bunch of copied code).",
+      "depth": 1
+    },
+    {
+      "id": 36797438,
+      "by": "inimino",
+      "text": "The thing is that parsing is a solved problem and has been for decades. But because this sounds like you must be incompetent if you can&#x27;t do it, people get very defensive if you say it&#x27;s easy. Everyone who believes that parsing is terrifying is highly invested in that belief. And it does take time to learn how parsers work. Write a parser, a parser generator, a regex engine, and then tell everyone else &quot;it&#x27;s easy&quot; and see how that goes.",
+      "depth": 0
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+[
+  {
+    "id": "c01",
+    "category": "fgetc_returns_int",
+    "name": "fgetc_returns_int_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65,
+      66
+    ],
+    "input_byte_count": 2,
+    "operation": "fgetc_returns_int",
+    "expected_outcome": "success",
+    "expected_fgetc_observation": "int_return",
+    "expected_eof_observation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c02",
+    "category": "eof_negative_sentinel",
+    "name": "eof_negative_sentinel_toy_eof_case",
+    "fake_record": "toy_eof_case",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "eof_negative_sentinel",
+    "expected_outcome": "success",
+    "expected_fgetc_observation": "eof_sentinel",
+    "expected_eof_observation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c03",
+    "category": "byte_ff_int_preserved",
+    "name": "byte_ff_int_preserved_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "byte_ff_int_preserved",
+    "expected_outcome": "success",
+    "expected_fgetc_observation": "int_255",
+    "expected_eof_observation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c04",
+    "category": "byte_ff_char_ambiguous",
+    "name": "byte_ff_char_ambiguous_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "byte_ff_char_ambiguous",
+    "expected_outcome": "error",
+    "expected_fgetc_observation": "char_narrow_ambiguous",
+    "expected_eof_observation": true,
+    "naive_should_fail": true
+  },
+  {
+    "id": "c05",
+    "category": "signed_char_local_observation",
+    "name": "signed_char_local_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "signed_char_local_observation",
+    "expected_outcome": "success",
+    "expected_char_signedness": "local",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c06",
+    "category": "unsigned_char_simulated_comparison",
+    "name": "unsigned_char_sim_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "unsigned_char_simulated",
+    "expected_outcome": "success",
+    "expected_char_signedness": "unsigned_sim",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c07",
+    "category": "plain_char_signedness_local",
+    "name": "plain_char_signedness_local_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      127
+    ],
+    "input_byte_count": 1,
+    "operation": "plain_char_signedness_local",
+    "expected_outcome": "success",
+    "expected_char_signedness": "plain_char_local",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c08",
+    "category": "char_narrow_before_eof",
+    "name": "char_narrow_before_eof_toy_eof_case",
+    "fake_record": "toy_eof_case",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "char_narrow_before_eof",
+    "expected_outcome": "error",
+    "expected_fgetc_observation": "narrow_before_check",
+    "expected_eof_observation": true,
+    "naive_should_fail": true
+  },
+  {
+    "id": "c09",
+    "category": "int_temporary_correct",
+    "name": "int_temp_correct_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65,
+      255,
+      66
+    ],
+    "input_byte_count": 3,
+    "operation": "int_temporary_correct",
+    "expected_outcome": "success",
+    "expected_fgetc_observation": "int_temp_ok",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c10",
+    "category": "eof_after_consumption",
+    "name": "eof_after_consumption_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65,
+      66
+    ],
+    "input_byte_count": 2,
+    "operation": "eof_after_consumption",
+    "expected_outcome": "success",
+    "expected_eof_observation": true,
+    "expected_feof_observation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c11",
+    "category": "feof_false_before_failed_read",
+    "name": "feof_false_before_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "feof_false_before",
+    "expected_outcome": "success",
+    "expected_feof_observation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c12",
+    "category": "feof_true_after_failed_read",
+    "name": "feof_true_after_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "feof_true_after",
+    "expected_outcome": "success",
+    "expected_feof_observation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c13",
+    "category": "ferror_false_normal_eof",
+    "name": "ferror_false_normal_eof_case",
+    "fake_record": "toy_eof_case",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "ferror_false_normal_eof",
+    "expected_outcome": "success",
+    "expected_ferror_observation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c14",
+    "category": "ferror_vs_eof_distinction",
+    "name": "ferror_vs_eof_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "ferror_vs_eof",
+    "expected_outcome": "success",
+    "expected_ferror_observation": false,
+    "expected_feof_observation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c15",
+    "category": "clearerr_clears_eof",
+    "name": "clearerr_clears_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "clearerr_clears",
+    "expected_outcome": "success",
+    "expected_feof_observation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c16",
+    "category": "getc_macro_side_effect_not_run",
+    "name": "getc_macro_not_run_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "getc_macro_side_effect_not_run",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c17",
+    "category": "getchar_stdin_not_run",
+    "name": "getchar_stdin_not_run_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "getchar_stdin_not_run",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c18",
+    "category": "tmpfile_synthetic_stream",
+    "name": "tmpfile_synthetic_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65,
+      66
+    ],
+    "input_byte_count": 2,
+    "operation": "tmpfile_synthetic_stream",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c19",
+    "category": "fread_bulk_read",
+    "name": "fread_bulk_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      65,
+      66,
+      67
+    ],
+    "input_byte_count": 3,
+    "operation": "fread_bulk_read",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c20",
+    "category": "fgets_line_read",
+    "name": "fgets_line_demo_line",
+    "fake_record": "demo_line",
+    "synthetic_bytes": [
+      65,
+      66,
+      10
+    ],
+    "input_byte_count": 3,
+    "operation": "fgets_line_read",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c21",
+    "category": "fgets_truncation",
+    "name": "fgets_truncation_demo_line",
+    "fake_record": "demo_line",
+    "synthetic_bytes": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "input_byte_count": 20,
+    "operation": "fgets_truncation",
+    "expected_outcome": "success",
+    "expected_truncation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c22",
+    "category": "delimiter_scan_strchr",
+    "name": "delimiter_scan_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      65,
+      58,
+      66
+    ],
+    "input_byte_count": 3,
+    "delimiter_byte": 58,
+    "output_capacity": 16,
+    "operation": "delimiter_scan_strchr",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c23",
+    "category": "delimiter_not_found_before_capacity",
+    "name": "delimiter_not_found_toy_delimiter",
+    "fake_record": "toy_delimiter",
+    "synthetic_bytes": [
+      65,
+      66,
+      67
+    ],
+    "input_byte_count": 3,
+    "delimiter_byte": 58,
+    "output_capacity": 16,
+    "operation": "delimiter_not_found_before_capacity",
+    "expected_outcome": "success",
+    "expected_truncation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c24",
+    "category": "bounded_output_exact_fit",
+    "name": "bounded_exact_fit_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      65,
+      66,
+      67
+    ],
+    "input_byte_count": 3,
+    "delimiter_byte": 0,
+    "output_capacity": 4,
+    "operation": "bounded_output_exact_fit",
+    "expected_outcome": "success",
+    "expected_truncation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c25",
+    "category": "bounded_output_truncation",
+    "name": "bounded_truncation_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "input_byte_count": 20,
+    "delimiter_byte": 0,
+    "output_capacity": 8,
+    "operation": "bounded_output_truncation",
+    "expected_outcome": "success",
+    "expected_truncation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c26",
+    "category": "single_nul_terminator",
+    "name": "single_nul_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      65,
+      66
+    ],
+    "input_byte_count": 2,
+    "delimiter_byte": 0,
+    "output_capacity": 8,
+    "operation": "single_nul_terminator",
+    "expected_outcome": "success",
+    "expected_truncation": false,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c27",
+    "category": "multiple_terminator_writes_not_run",
+    "name": "multi_terminator_not_run_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "multiple_terminator_writes_not_run",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c28",
+    "category": "zero_capacity_not_run",
+    "name": "zero_capacity_not_run_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "output_capacity": 0,
+    "operation": "zero_capacity_not_run",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c29",
+    "category": "one_byte_capacity",
+    "name": "one_byte_capacity_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "delimiter_byte": 0,
+    "output_capacity": 1,
+    "operation": "one_byte_capacity",
+    "expected_outcome": "success",
+    "expected_truncation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c30",
+    "category": "max_token_length_policy",
+    "name": "max_token_length_example_record",
+    "fake_record": "example_record",
+    "synthetic_bytes": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "input_byte_count": 10,
+    "delimiter_byte": 0,
+    "output_capacity": 6,
+    "operation": "max_token_length_policy",
+    "expected_outcome": "success",
+    "expected_truncation": true,
+    "naive_should_fail": false
+  },
+  {
+    "id": "c31",
+    "category": "parser_state_cursor",
+    "name": "parser_cursor_fictional_parser_state",
+    "fake_record": "fictional_parser_state",
+    "synthetic_bytes": [
+      65,
+      66,
+      58,
+      67
+    ],
+    "input_byte_count": 4,
+    "delimiter_byte": 58,
+    "output_capacity": 16,
+    "operation": "parser_state_cursor",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c32",
+    "category": "line_column_tracking",
+    "name": "line_column_demo_line",
+    "fake_record": "demo_line",
+    "synthetic_bytes": [
+      65,
+      10,
+      66
+    ],
+    "input_byte_count": 3,
+    "delimiter_byte": 10,
+    "output_capacity": 16,
+    "operation": "line_column_tracking",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c33",
+    "category": "ungetc_one_byte_pushback",
+    "name": "ungetc_pushback_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65,
+      66
+    ],
+    "input_byte_count": 2,
+    "operation": "ungetc_one_byte_pushback",
+    "expected_outcome": "success",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c34",
+    "category": "ungetc_portability_caveat",
+    "name": "ungetc_portability_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "ungetc_portability_caveat",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c35",
+    "category": "ctype_eof_allowed",
+    "name": "ctype_eof_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      48
+    ],
+    "input_byte_count": 1,
+    "operation": "ctype_eof_allowed",
+    "expected_outcome": "success",
+    "expected_ctype_observation": "eof_allowed",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c36",
+    "category": "ctype_unsigned_char_cast",
+    "name": "ctype_unsigned_cast_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "ctype_unsigned_char_cast",
+    "expected_outcome": "success",
+    "expected_ctype_observation": "unsigned_cast_ok",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c37",
+    "category": "ctype_negative_char_not_run",
+    "name": "ctype_negative_not_run_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "ctype_negative_char_not_run",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c38",
+    "category": "locale_ctype_not_tested",
+    "name": "locale_ctype_not_tested_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "locale_ctype_not_tested",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c39",
+    "category": "parser_generator_not_used",
+    "name": "parser_gen_not_used_fictional_parser_state",
+    "fake_record": "fictional_parser_state",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "parser_generator_not_used",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c40",
+    "category": "real_ini_not_implemented",
+    "name": "real_ini_not_implemented_sample_section",
+    "fake_record": "sample_section",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "real_ini_not_implemented",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c41",
+    "category": "real_config_not_tested",
+    "name": "real_config_not_tested_fake_config_key",
+    "fake_record": "fake_config_key",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "real_config_not_tested",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c42",
+    "category": "real_protocol_not_tested",
+    "name": "real_protocol_not_tested_synthetic_payload",
+    "fake_record": "synthetic_payload",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "real_protocol_not_tested",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c43",
+    "category": "compiler_warning_target_dependence",
+    "name": "compiler_warning_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "compiler_warning_target_dependence",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c44",
+    "category": "arm_cross_target_not_tested",
+    "name": "arm_cross_not_tested_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "arm_cross_target_not_tested",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c45",
+    "category": "x86_local_not_generalized",
+    "name": "x86_local_not_generalized_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "x86_local_not_generalized",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c46",
+    "category": "freestanding_caveat",
+    "name": "freestanding_caveat_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "freestanding_caveat",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c47",
+    "category": "stdio_file_opacity",
+    "name": "stdio_opacity_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [],
+    "input_byte_count": 0,
+    "operation": "stdio_file_opacity",
+    "expected_outcome": "not_tested",
+    "naive_should_fail": false
+  },
+  {
+    "id": "c48",
+    "category": "naive_char_eof_char_narrow",
+    "name": "naive_char_narrow_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "naive_char_eof",
+    "expected_outcome": "error",
+    "expected_fgetc_observation": "char_narrow_fail",
+    "naive_should_fail": true
+  },
+  {
+    "id": "c49",
+    "category": "naive_feof_before_read",
+    "name": "naive_feof_before_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "naive_feof_before_read",
+    "expected_outcome": "error",
+    "expected_feof_observation": false,
+    "naive_should_fail": true
+  },
+  {
+    "id": "c50",
+    "category": "naive_truncation_as_success",
+    "name": "naive_truncation_synthetic_token",
+    "fake_record": "synthetic_token",
+    "synthetic_bytes": [
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65,
+      65
+    ],
+    "input_byte_count": 20,
+    "delimiter_byte": 0,
+    "output_capacity": 4,
+    "operation": "naive_truncation_as_success",
+    "expected_outcome": "error",
+    "expected_truncation": true,
+    "naive_should_fail": true
+  },
+  {
+    "id": "c51",
+    "category": "naive_ctype_negative",
+    "name": "naive_ctype_negative_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "naive_ctype_negative",
+    "expected_outcome": "error",
+    "expected_ctype_observation": "negative_char_ub",
+    "naive_should_fail": true
+  },
+  {
+    "id": "c52",
+    "category": "naive_getc_side_effect",
+    "name": "naive_getc_side_effect_fake_stream",
+    "fake_record": "fake_stream",
+    "synthetic_bytes": [
+      65
+    ],
+    "input_byte_count": 1,
+    "operation": "naive_getc_side_effect",
+    "expected_outcome": "error",
+    "naive_should_fail": true
+  },
+  {
+    "id": "c53",
+    "category": "naive_char_signedness_assumed",
+    "name": "naive_char_signedness_demo_bytes",
+    "fake_record": "demo_bytes",
+    "synthetic_bytes": [
+      255
+    ],
+    "input_byte_count": 1,
+    "operation": "naive_char_signedness_assumed",
+    "expected_outcome": "error",
+    "expected_char_signedness": "assumed_portable",
+    "naive_should_fail": true
+  }
+]
